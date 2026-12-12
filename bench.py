@@ -1,6 +1,7 @@
 import argparse
 import hashlib
 import json
+import random
 import time
 from pathlib import Path
 
@@ -13,6 +14,9 @@ def main():
     p.add_argument("path", choices=["vita", "sarvam", "baseline"])
     p.add_argument("groups", nargs="+", choices=["images", "hi", "te", "en"])
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument(
+        "--shuffle-seed", type=int, help="Mix inputs reproducibly before timing"
+    )
     a = p.parse_args()
     data = Path("data")
     items = [
@@ -20,6 +24,8 @@ def main():
         for group in a.groups
         for row in json.loads((data / f"{group}.json").read_text())
     ]
+    if a.shuffle_seed is not None:
+        random.Random(a.shuffle_seed).shuffle(items)
     model = load(a.path)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -40,7 +46,8 @@ def main():
             except Exception as exc:
                 row.update(
                     error=type(exc).__name__,
-                    status=getattr(getattr(exc, "response", None), "status_code", None),
+                    status=getattr(exc, "status_code", None)
+                    or getattr(getattr(exc, "response", None), "status_code", None),
                     ms=1000 * (time.perf_counter() - t),
                 )
                 failures += 1

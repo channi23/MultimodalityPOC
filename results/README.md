@@ -13,4 +13,17 @@ We measured sequential wall time from in-memory bytes to returned text including
 
 The [LibriSpeech](https://www.openslr.org/12/) test-clean sample spans 40 speakers and 368.4 seconds (998 reference words, 32 word edits). Credit V. Panayotov, G. Chen, D. Povey and S. Khudanpur, *LibriSpeech: An ASR corpus based on public domain audio books*, ICASSP 2015. We discarded a sequential selection pilot because it represented a single speaker. The reported run uses seed 42 and round-robin speaker sampling. Generated 720 × 210 English order labels vary numbers and font size. One template cannot represent natural scenes.
 
-The paper's VITA and Sarvam cells remain unmeasured. There are no participant observations, live camera measurements, Indic results or fine-tuning claims. The pilot cannot support H1–H3 or replace Table III's assumed utilities. When incorporating the LaTeX section, update the paper's statement that there are no results to refer specifically to the proposed system.
+## Sarvam Saaras v3 speech · 12 December 2026
+
+| Language | Clips / speakers | Audio (s) | Median ms | p95 ms | Word edits / words | WER | CER |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| English | 50 / 40 | 368.40 | 363.990 | 574.295 | 25 / 998 | 2.505% | 1.139% |
+| Hindi | 50 / 50 | 398.06 | 384.023 | 681.127 | 209 / 902 | 23.171% | 10.940% |
+| Telugu | 50 / 49 | 384.26 | 387.395 | 1203.953 | 145 / 582 | 24.914% | 7.702% |
+| Pooled | 150 | 1150.72 | 375.035 | 731.544 | 379 / 2482 | 15.270% | 6.177% |
+
+[Per-request measurements](sarvam-speech.jsonl). All requests completed. The earlier smoke test is excluded. We verified 150 distinct SHA-256 hashes, reference lengths and the input order. English uses the same 50 files as the local pilot. Hindi and Telugu use validation clips from [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices), AI4Bharat, *IndicVoices: Towards building an Inclusive Multilingual Speech Dataset for Indian Languages* (2024), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Audio was converted to mono PCM16 WAV at 16 kHz. Recordings and transcripts are excluded from Git.
+
+The client sent one request at a time through sarvamai 0.1.50 in transcribe mode, specifying en-IN, hi-IN or te-IN. Timing includes SDK work, network and service time through transcript return, with first-call initialization included and a reused client thereafter. We used the same normalization as the pilot and measured character edits on Unicode code points including spaces. Pooled errors use total edits divided by total reference units. The timing values are computed over individual calls. English and Indic corpora differ in speech content and transcription conventions, so the gap cannot be attributed solely to language. User correction rates, adaptive routing, VITA, camera and cloud OCR remain unmeasured.
+
+Recompute from logs without spending credits with `python metrics.py results/sarvam-speech.jsonl`. To repeat the live run with fresh API usage, prepare the data as documented and run `python bench.py sarvam en hi te --shuffle-seed 42 --out runs/repeat.jsonl`.

@@ -28,5 +28,38 @@ words (3.21\% WER). Tesseract matched 49 of 50 synthetic
 single-line order labels after normalization (98\%). The labels
 shared a template, so this score has limited relevance to natural
 camera scenes. These measurements establish a local baseline
-only. Evaluation of VITA-1.5, Sarvam, multilingual speech and
-the correction-driven router remains open.
+only.
+
+\subsection{Cloud speech recognition}
+We sent 150 clips to Sarvam Saaras v3 in transcription mode,
+specifying the language for each request. The English clips
+matched the local pilot. The Hindi and Telugu clips came from
+the IndicVoices validation split (AI4Bharat, 2024) and covered
+50 and 49 speakers, respectively. All clips were mono 16 kHz
+PCM audio. We shuffled the requests with seed 42 and sent
+them sequentially using one SDK client. All 150 completed.
+Timing included network and service time through transcript
+return. The earlier connectivity test was excluded.
+
+\begin{table}[ht]
+\centering
+\caption{Saaras v3 speech results, 50 clips per language.
+Latency in milliseconds and error rates in percent.}
+\begin{tabular}{lrrrr}
+\hline
+Language & Median & P95 & WER & CER \\
+\hline
+English & 364 & 574 & 2.51 & 1.14 \\
+Hindi & 384 & 681 & 23.17 & 10.94 \\
+Telugu & 387 & 1204 & 24.91 & 7.70 \\
+\hline
+\end{tabular}
+\end{table}
+
+We observed 379 word edits across 2,482 reference words
+(15.27\% pooled WER). Median response times differed by
+less than 24 ms across languages, while the Telugu 95th
+percentile exceeded one second. Each language had only
+50 observations. Corpus and transcription differences limit
+cross-language interpretation. These results do not establish
+the effect of adaptive routing or confidence gating.

@@ -3,7 +3,7 @@
 
 [Measured pilot and limitations](results/README.md) · [Overleaf insert](results/pilot.tex) · [Settings](settings.json)
 
-Undo is a local Streamlit app for transcribing speech and reading text in images. The reversible action replaces a note. The study compares a fixed gate, adaptive routing and cloud-only inference. The English CPU pilot is complete. Sarvam speech passed one live smoke test. The full provider comparison is pending.
+Undo is a local Streamlit app for transcribing speech and reading text in images. The reversible action replaces a note. The study compares a fixed gate, adaptive routing and cloud-only inference. The English CPU pilot is complete. [Sarvam speech results](results/README.md) cover 150 clips in three languages. VITA and cloud OCR remain unmeasured.
 
 ## Start from scratch
 
@@ -38,7 +38,7 @@ Set SARVAM_API_KEY in the environment or in an untracked .env at the repository 
 
 ## Collect the primary measurements
 
-1. Request access to [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices). Supply a read token as HF_TOKEN in the environment. Hindi and Telugu use the valid split. English uses [LibriSpeech test-clean](https://huggingface.co/datasets/openslr/librispeech_asr), since IndicVoices has no English split. Language and corpus effects are confounded. The manifests are pinned to revisions in prepare.py. Selection cycles through shuffled speakers with seed 42 and replaces invalid clips with subsequent eligible examples (1–25 s). Images are synthetic English text labels.
+1. Request access to [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices). Supply a read token as HF_TOKEN in the environment or the ignored .env file. Hindi and Telugu use the valid split. English uses [LibriSpeech test-clean](https://huggingface.co/datasets/openslr/librispeech_asr), since IndicVoices has no English split. Language and corpus effects are confounded. The manifests are pinned to revisions in prepare.py. Selection cycles through shuffled speakers with seed 42 and replaces invalid clips with subsequent eligible examples (1–25 s). Images are synthetic English text labels.
 2. For Sarvam, obtain SARVAM_API_KEY from [Sarvam](https://dashboard.sarvam.ai/). Check billing and permission to submit the selected recordings before running. The command sends 150 clips and 50 images to Sarvam. Speech uses Saaras v3 transcription and OCR uses the [Document AI](https://docs.sarvam.ai/openapi/apis.json) parse job including upload, 500 ms polling and Markdown ZIP retrieval.
 3. For local VITA-1.5, use a Linux NVIDIA CUDA workstation. Follow [upstream installation](https://github.com/VITA-MLLM/VITA/tree/35d064a6542a5d812136fcd66fa93d9beb27b03c) with Python 3.10, PyTorch 2.3.1 and transformers 4.41.1. Install this project's requirements there with `python -m pip install -r requirements.txt 'numpy<2'`. Add the upstream checkout to PYTHONPATH. Set VITA_PATH to the absolute [checkpoint](https://huggingface.co/VITA-MLLM/VITA-1.5) directory, with the audio and vision encoders accessible. Verify the upstream demo first. This adapter uses the Qwen2.5 instruct template, a transcription instruction and up to 128 generated tokens. Inspect pilot outputs for conversational replies before interpreting WER.
 4. Use the same prepared data on both paths. Keep secrets outside the repository. Run each provider in its configured environment. Use a fresh output name per run.
