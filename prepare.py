@@ -24,11 +24,22 @@ def get_file(lang):
     if lang == "en":
         source = EN
     else:
-        if not os.getenv("HF_TOKEN"):
+        token = os.getenv("HF_TOKEN")
+        env_file = Path(__file__).with_name(".env")
+        if not token and env_file.is_file():
+            token = next(
+                (
+                    line.partition("=")[2].strip()
+                    for line in env_file.read_text().splitlines()
+                    if line.startswith("HF_TOKEN=")
+                ),
+                None,
+            )
+        if not token:
             raise SystemExit(
                 "Set HF_TOKEN after accepting IndicVoices access conditions."
             )
-        headers["Authorization"] = "Bearer " + os.environ["HF_TOKEN"]
+        headers["Authorization"] = "Bearer " + token
         source = (
             INDIC
             + "/"
