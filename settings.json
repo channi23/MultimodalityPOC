@@ -1,0 +1,9 @@
+{
+  "weights": [0.25, 0.20, 0.20, 0.25, 0.10],
+  "target": 0.05, "window_s": 10, "step": 0.05,
+  "threshold": 0.8, "min": 0.5, "max": 0.99,
+  "shadow": 0.10, "cap_ms": 3000, "minimum_labels": 10,
+  "penalty": 0.1, "minimum_pairs": 10,
+  "fit": {"vita": {"hi": 0.3, "te": 0.3, "en": 0.8},
+          "sarvam": {"hi": 0.9, "te": 0.9, "en": 0.8}}
+}

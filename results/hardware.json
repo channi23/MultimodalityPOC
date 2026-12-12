@@ -1,0 +1,14 @@
+{
+  "os": "Darwin",
+  "architecture": "arm64",
+  "cpu": "Apple M4",
+  "cores": "proc 10:0:4:6",
+  "ram": "16 GB",
+  "gpu": [
+    "Apple M4"
+  ],
+  "vram": "unified",
+  "cloudflare_bytes": 10000000,
+  "seconds": 2.7241287500364706,
+  "download_mbps": 29.37
+}

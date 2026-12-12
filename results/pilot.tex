@@ -1,0 +1,32 @@
+% Insert into the existing paper after the evaluation protocol.
+\subsection{Local feasibility pilot}
+We evaluated two additional English baselines on an Apple M4
+(10 CPU cores, 16 GB unified memory). We ran Whisper base.en
+with whisper.cpp v1.7.6 on four CPU threads and Tesseract 5.5.1
+in single-line mode. Each request launched a new process.
+Timing began with the input bytes in memory and ended when
+the decoded text was available. All 100 requests completed.
+
+\begin{table}[ht]
+\centering
+\caption{Local pilot latency in milliseconds, 50 inputs per task.}
+\begin{tabular}{lrr}
+\hline
+Task and engine & Median & 95th percentile \\
+\hline
+Speech (Whisper base.en) & 394.74 & 640.31 \\
+OCR (Tesseract) & 58.45 & 60.91 \\
+\hline
+\end{tabular}
+\end{table}
+
+The LibriSpeech test-clean sample contained 368.4 seconds of
+read English from 40 speakers. After case folding, Unicode
+normalization, punctuation and symbol replacement, and whitespace
+normalization, we observed 32 word edits across 998 reference
+words (3.21\% WER). Tesseract matched 49 of 50 synthetic
+single-line order labels after normalization (98\%). The labels
+shared a template, so this score has limited relevance to natural
+camera scenes. These measurements establish a local baseline
+only. Evaluation of VITA-1.5, Sarvam, multilingual speech and
+the correction-driven router remains open.
