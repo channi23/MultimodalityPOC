@@ -4,6 +4,7 @@ import json
 import os
 import random
 import time
+import traceback
 from pathlib import Path
 
 from metrics import errors, report
@@ -47,6 +48,8 @@ def main():
                 row.update(ms=ms, confidence=conf, **errors(item["reference"], text))
                 failures = 0
             except Exception as exc:
+                if a.path == "vita" and failures == 0:
+                    traceback.print_exc(limit=8)
                 row.update(
                     error=type(exc).__name__,
                     status=getattr(exc, "status_code", None)
