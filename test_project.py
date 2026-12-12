@@ -115,3 +115,19 @@ class Tests(unittest.TestCase):
                 self.assertEqual(ui.session_state["note"], "")
             finally:
                 os.chdir(before)
+
+
+class ReplayTests(unittest.TestCase):
+    def test_offline_replay(self):
+        from compare import load
+        from replay import replay
+
+        a = load("vita-t4.jsonl")
+        b = load("sarvam-speech.jsonl", "sarvam-vision.jsonl")
+        result = replay(a, b, "adaptive")
+        self.assertEqual(result["participants"], 0)
+        self.assertEqual(result["automatic_by_kind"], {"speech": 2, "image": 40})
+        self.assertEqual(result["shadow_pairs"], 20)
+        self.assertEqual(result["shadow_misses"], 3)
+        self.assertEqual(result["all_pairs_regret_pct"], 3)
+        self.assertAlmostEqual(result["final"]["threshold"], 0.79088637)

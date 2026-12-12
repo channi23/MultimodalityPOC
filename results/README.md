@@ -63,3 +63,21 @@ Recompute from logs without spending credits with `python metrics.py results/sar
 [Per-image measurements](sarvam-vision.jsonl). One preliminary request using the first image was excluded. We verified all 50 unique PNG hashes against the Tesseract run. Each request submitted a single English page to Sarvam Document AI Parse using en-IN and Markdown output. The client checked status immediately, waited 500 ms between pending responses and fetched the Markdown ZIP. Wall time includes submission, network, queueing, polling and extraction. These are client-observed times, not isolated model inference times. The Tesseract run was conducted separately. Normalization follows the speech pilot. The one-label difference on a shared synthetic template is insufficient to establish superiority on unseen documents or camera scenes.
 
 Recompute with `python metrics.py results/baseline.jsonl results/sarvam-vision.jsonl`. A fresh live run uses API credits via `python bench.py sarvam images --out runs/vision.jsonl`.
+
+## Offline policy replay
+
+Run `python replay.py` from the project root to reproduce [the policy metrics](replay.json). Each policy sees the same 200 inputs in VITA log order, with full connectivity and compute, both paths permitted and random seed 42. No participants took part. Normalized exact match stands in for acceptance. Each decision uses prior outcomes only. Sarvam scores use smoothed prior match rates by modality after ten observations. Recorded times are summed for sequential shadow calls. No new inference is required.
+
+| Policy | Confirmations | Auto speech | Auto images | Auto mismatches | Shadow regret | Full regret |
+|---|---:|---:|---:|---:|---:|---:|
+| Fixed | 158/200 | 2 | 40 | 0/42 | 3/20 | 6/200 |
+| Adaptive | 158/200 | 2 | 40 | 0/42 | 3/20 | 6/200 |
+| API only | 160/200 | 0 | 40 | 0/40 | N/A | 5/200 |
+
+Regret compares the router's original choice with the lower word edit count or image mismatch, breaking ties by recorded time. Only shadow winners feed weight fitting. Full regret uses every matched input for evaluation. The 10% sample overestimated regret in this run. Neither proxy mismatches nor confirmations establish actual user behavior.
+
+The adaptive threshold ended at 0.7909. The five weights stayed at (0.25, 0.20, 0.20, 0.25, 0.10). VITA and Sarvam temperatures ended at 1.2041 and 0.7289. Ten-bin expected calibration error rose from 26.30% to 26.60% on 11 scored VITA selections and 3.90% to 5.54% on 169 scored Sarvam selections. Scores are evaluated online, excluding 20 unscored Sarvam warm-up requests. Only four of 100 Indic clips were assigned to VITA including randomized selections.
+
+## Synthetic frame timing
+
+Run `python frame_sample.py` after preparing images and installing Tesseract. [Ten sequential frames](frame-sample.json) from the synthetic label set took 55.353 ms median and 93.209 ms p95 on the M4 CPU including PNG decoding, re-encoding and single-frame Tesseract OCR. The nearest-rank p95 here is the maximum. This excludes capture and display. On a configured CUDA host, `python frame_sample.py vita` exercises the VITA rolling window on these labels. Use `python camera.py` for live capture.

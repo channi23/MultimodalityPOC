@@ -1,0 +1,155 @@
+{
+  "fixed": {
+    "participants": 0,
+    "requests": 200,
+    "languages": [
+      "en",
+      "hi",
+      "te"
+    ],
+    "automatic": 42,
+    "confirmation_pct": 79.0,
+    "shadow_pairs": 20,
+    "regret_pct": 15.0,
+    "indic_local_pct": 4.0,
+    "ece": {
+      "vita": {
+        "n": 11,
+        "raw": 0.26297180219130084,
+        "online": 0.26297180219130084
+      },
+      "sarvam": {
+        "n": 169,
+        "raw": 0.039040052938440574,
+        "online": 0.039040052938440574
+      }
+    },
+    "final": {
+      "weights": [
+        0.25,
+        0.2,
+        0.2,
+        0.25,
+        0.1
+      ],
+      "threshold": 0.8,
+      "temps": {
+        "vita": 1.0,
+        "sarvam": 1.0
+      }
+    },
+    "median_ms": 450.609,
+    "p95_ms": 3696.079,
+    "auto_mismatch_pct": 0.0,
+    "auto_mismatches": 0,
+    "all_pairs_regret_pct": 3.0,
+    "shadow_misses": 3,
+    "vita_selected": 11,
+    "automatic_by_kind": {
+      "speech": 2,
+      "image": 40
+    }
+  },
+  "adaptive": {
+    "participants": 0,
+    "requests": 200,
+    "languages": [
+      "en",
+      "hi",
+      "te"
+    ],
+    "automatic": 42,
+    "confirmation_pct": 79.0,
+    "shadow_pairs": 20,
+    "regret_pct": 15.0,
+    "indic_local_pct": 4.0,
+    "ece": {
+      "vita": {
+        "n": 11,
+        "raw": 0.26297180219130084,
+        "online": 0.26600290547810307
+      },
+      "sarvam": {
+        "n": 169,
+        "raw": 0.039040052938440574,
+        "online": 0.055381867640097435
+      }
+    },
+    "final": {
+      "weights": [
+        0.25,
+        0.2,
+        0.2,
+        0.25,
+        0.1
+      ],
+      "threshold": 0.7908863746904805,
+      "temps": {
+        "vita": 1.204082065832649,
+        "sarvam": 0.7288738123567788
+      }
+    },
+    "median_ms": 450.609,
+    "p95_ms": 3696.079,
+    "auto_mismatch_pct": 0.0,
+    "auto_mismatches": 0,
+    "all_pairs_regret_pct": 3.0,
+    "shadow_misses": 3,
+    "vita_selected": 11,
+    "automatic_by_kind": {
+      "speech": 2,
+      "image": 40
+    }
+  },
+  "api-only": {
+    "participants": 0,
+    "requests": 200,
+    "languages": [
+      "en",
+      "hi",
+      "te"
+    ],
+    "automatic": 40,
+    "confirmation_pct": 80.0,
+    "shadow_pairs": 0,
+    "regret_pct": null,
+    "indic_local_pct": 0.0,
+    "ece": {
+      "vita": {
+        "n": 0,
+        "raw": null,
+        "online": null
+      },
+      "sarvam": {
+        "n": 180,
+        "raw": 0.036630900155665,
+        "online": 0.03663090015566501
+      }
+    },
+    "final": {
+      "weights": [
+        0.25,
+        0.2,
+        0.2,
+        0.25,
+        0.1
+      ],
+      "threshold": 0.8,
+      "temps": {
+        "vita": 1.0,
+        "sarvam": 1.0
+      }
+    },
+    "median_ms": 432.162,
+    "p95_ms": 1462.593,
+    "auto_mismatch_pct": 0.0,
+    "auto_mismatches": 0,
+    "all_pairs_regret_pct": 2.5,
+    "shadow_misses": 0,
+    "vita_selected": 0,
+    "automatic_by_kind": {
+      "speech": 0,
+      "image": 40
+    }
+  }
+}

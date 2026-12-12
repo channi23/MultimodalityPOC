@@ -121,3 +121,28 @@ VITA's median and P95 were 2,335 and 2,522 ms. Sarvam
 recorded lower latency on every paired input. The synthetic
 images provide no estimate of live camera latency. The paired
 benchmark does not measure user corrections or routing regret.
+
+\subsection{Offline policy replay}
+We replayed the same 200 inputs under each policy with both
+paths available, using seed 42. Normalized exact match served
+as a proxy for acceptance. No participants took part. The
+fixed and adaptive policies each requested confirmation on
+158 inputs (79\%). All 42 automatic outputs matched their
+references, but 40 were synthetic images and only two were
+speech clips. The cloud-only policy requested confirmation
+on 160 inputs (80\%). Actual undo rates remain unmeasured.
+
+We ranked each pair by word edits for speech or exact match
+for images, breaking ties by recorded latency. Both routers
+selected the worse path on 3 of 20 randomly sampled pairs
+(15\%) and 6 of all 200 pairs (3\%). Only sampled winners
+informed weight updates. The weights remained unchanged.
+The adaptive threshold moved from 0.8000 to 0.7909 without
+reducing confirmation frequency.
+
+Ten-bin expected calibration error increased from 26.30\%
+to 26.60\% for VITA (11 scored selections) and from 3.90\%
+to 5.54\% for Sarvam (169 scored selections). Sarvam scores
+used prior match rates by modality after ten initial examples.
+The final temperatures were 1.2041 and 0.7289, respectively.
+This replay provides no evidence of improved calibration.
