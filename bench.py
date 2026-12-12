@@ -1,6 +1,7 @@
 import argparse
 import hashlib
 import json
+import os
 import random
 import time
 from pathlib import Path
@@ -38,6 +39,8 @@ def main():
                 sha256=hashlib.sha256(blob).hexdigest(),
                 **{k: item[k] for k in ("kind", "lang", "source")},
             )
+            if a.path == "vita":
+                row["path"] = "vita-" + os.getenv("VITA_PRECISION", "fp16")
             t = time.perf_counter()
             try:
                 text, conf, ms = timed(model, item["kind"], item["lang"], blob)
@@ -53,6 +56,8 @@ def main():
                 failures += 1
             rows.append(row)
             print(json.dumps(row), file=out, flush=True)
+            if len(rows) % 10 == 0:
+                print(f"{len(rows)}/{len(items)}", flush=True)
             if failures >= 3:
                 break
     print(json.dumps(report(rows), indent=2))

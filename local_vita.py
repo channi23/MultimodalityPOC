@@ -26,9 +26,35 @@ class Vita:
         if not torch.cuda.is_available():
             raise RuntimeError("VITA requires CUDA")
         path = os.environ["VITA_PATH"]
-        self.tok, self.model, _, _ = load_pretrained_model(
-            path, None, get_model_name_from_path(path), MODE
-        )
+        if os.getenv("VITA_PRECISION", "fp16") == "nf4":
+            from transformers import AutoTokenizer, BitsAndBytesConfig
+            from vita.model import VITAQwen2ForCausalLM
+
+            self.tok = AutoTokenizer.from_pretrained(path, use_fast=True)
+            config = BitsAndBytesConfig(
+                load_in_4bit=True,
+                bnb_4bit_quant_type="nf4",
+                bnb_4bit_compute_dtype=torch.float16,
+                llm_int8_skip_modules=[
+                    "vision_tower",
+                    "audio_encoder",
+                    "mm_projector",
+                    "lm_head",
+                ],
+            )
+            self.model = VITAQwen2ForCausalLM.from_pretrained(
+                path,
+                torch_dtype=torch.float16,
+                quantization_config=config,
+                device_map={"": 0},
+                low_cpu_mem_usage=True,
+            )
+            if not getattr(self.model, "is_loaded_in_4bit", False):
+                raise RuntimeError("NF4 loading failed")
+        else:
+            self.tok, self.model, _, _ = load_pretrained_model(
+                path, None, get_model_name_from_path(path), MODE
+            )
         self.model.resize_token_embeddings(len(self.tok))
         self.processor = self.model.get_audio_encoder().half().audio_processor
         self.model.eval()
