@@ -78,3 +78,46 @@ download and extraction of the Markdown output. The runs
 were conducted separately. A one-label difference on a single
 template does not establish an accuracy advantage on other
 documents or live camera frames.
+
+\subsection{Matched VITA-1.5 evaluation}
+We verified all 200 inputs against the Sarvam runs by SHA-256.
+VITA-1.5 completed all requests on a Google Colab Tesla T4
+(15 GiB VRAM) with a 2 GHz Intel Xeon host and approximately
+12.7 GiB RAM. We used 4-bit NF4 language model weights, FP16
+computation and greedy decoding with a 128-token output limit.
+We shuffled the mixed workload with seed 42 and processed one
+request at a time. Timing included preprocessing from memory,
+generation and confidence scoring. It excluded upload and model
+loading. Sarvam timings included network access from a separate
+client. These runs therefore measure different deployment paths.
+
+\begin{table}[ht]
+\centering
+\caption{VITA-1.5 on the T4. Latencies are in milliseconds.
+WER and CER are percentages. P95 uses nearest rank.}
+\begin{tabular}{lrrrr}
+\hline
+Language & Median & P95 & WER & CER \\
+\hline
+English & 1905 & 3275 & 6.11 & 3.80 \\
+Hindi & 6979 & 7938 & 117.18 & 92.82 \\
+Telugu & 7001 & 7883 & 111.51 & 84.10 \\
+Pooled & 4423 & 7834 & 71.19 & 55.71 \\
+\hline
+\end{tabular}
+\end{table}
+
+VITA produced 1,767 word edits across 2,482 reference words.
+Insertions can raise WER above 100\%. Hindi had 1,057 edits
+across 902 words and Telugu had 649 across 582. We retained
+edit counts without decoded text, so we cannot determine the
+cause of these errors. Sarvam made fewer word edits on 110
+clips, VITA on five, and the two tied on 35. Sarvam's pooled
+median and P95 were 375 and 732 ms. VITA exceeded three
+seconds on 88 of 150 clips and Sarvam on none.
+
+Both systems matched all 50 normalized image references.
+VITA's median and P95 were 2,335 and 2,522 ms. Sarvam
+recorded lower latency on every paired input. The synthetic
+images provide no estimate of live camera latency. The paired
+benchmark does not measure user corrections or routing regret.

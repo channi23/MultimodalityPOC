@@ -1,3 +1,28 @@
+# Matched VITA-1.5 and Sarvam benchmark
+
+All 200 inputs completed on each path. SHA-256 hashes, language, source and normalized reference lengths match across runs. Each language and the image task have 50 inputs. Times are median / nearest-rank p95 in milliseconds.
+
+| Task | VITA T4 ms | Sarvam ms | VITA quality | Sarvam quality |
+|---|---:|---:|---:|---:|
+| English | 1905 / 3275 | 364 / 574 | 6.11% WER | 2.51% WER |
+| Hindi | 6979 / 7938 | 384 / 681 | 117.18% WER | 23.17% WER |
+| Telugu | 7001 / 7883 | 387 / 1204 | 111.51% WER | 24.91% WER |
+| Pooled speech | 4423 / 7834 | 375 / 732 | 71.19% WER | 15.27% WER |
+| Synthetic labels | 2335 / 2522 | 1284 / 1624 | 100% exact | 100% exact |
+
+[VITA log](vita-t4.jsonl) · [Hardware](vita-hardware.json) · [Paper insert](pilot.tex)
+
+The completed Colab run used a Tesla T4 (15,360 MiB), Intel Xeon at 2 GHz and 13,286,932 kB reported RAM. VITA used a 4-bit NF4 language backbone, FP16 computation and greedy decoding up to 128 new tokens. The sequential mixed run used shuffle seed 42. VITA timing covers preprocessing from memory through generation and confidence scoring, excluding model loading and upload. Sarvam timing includes network and service work from a separate client. Sarvam recorded lower times on all 200 inputs. These timings cannot predict end-to-end performance on a user device.
+
+On 150 clips, Sarvam had fewer word edits on 110, VITA on five and 35 tied. VITA exceeded three seconds on 88 clips and Sarvam on zero. VITA accumulated 61/998, 1057/902 and 649/582 edits per reference word in English, Hindi and Telugu respectively. Insertions can push WER above 100%. The logs contain counts without predictions, so the cause of the high error rates remains unresolved. This paired comparison cannot measure adaptive routing regret.
+
+Recompute offline from the repository root.
+
+```sh
+python metrics.py results/vita-t4.jsonl results/sarvam-speech.jsonl results/sarvam-vision.jsonl
+python compare.py
+```
+
 # English pilot · 12 December 2026
 
 | CPU baseline | Inputs | Median | p95 | Quality |
@@ -24,7 +49,7 @@ The [LibriSpeech](https://www.openslr.org/12/) test-clean sample spans 40 speake
 
 [Per-request measurements](sarvam-speech.jsonl). All requests completed. The earlier smoke test is excluded. We verified 150 distinct SHA-256 hashes, reference lengths and the input order. English uses the same 50 files as the local pilot. Hindi and Telugu use validation clips from [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices), AI4Bharat, *IndicVoices: Towards building an Inclusive Multilingual Speech Dataset for Indian Languages* (2024), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Audio was converted to mono PCM16 WAV at 16 kHz. Recordings and transcripts are excluded from Git.
 
-The client sent one request at a time through sarvamai 0.1.50 in transcribe mode, specifying en-IN, hi-IN or te-IN. Timing includes SDK work, network and service time through transcript return, with first-call initialization included and a reused client thereafter. We used the same normalization as the pilot and measured character edits on Unicode code points including spaces. Pooled errors use total edits divided by total reference units. The timing values are computed over individual calls. English and Indic corpora differ in speech content and transcription conventions, so the gap cannot be attributed solely to language. User correction rates, adaptive routing, VITA and camera performance remain unmeasured.
+The client sent one request at a time through sarvamai 0.1.50 in transcribe mode, specifying en-IN, hi-IN or te-IN. Timing includes SDK work, network and service time through transcript return, with first-call initialization included and a reused client thereafter. We used the same normalization as the pilot and measured character edits on Unicode code points including spaces. Pooled errors use total edits divided by total reference units. The timing values are computed over individual calls. English and Indic corpora differ in speech content and transcription conventions, so the gap cannot be attributed solely to language. User correction rates, adaptive routing and camera performance remain unmeasured.
 
 Recompute from logs without spending credits with `python metrics.py results/sarvam-speech.jsonl`. To repeat the live run with fresh API usage, prepare the data as documented and run `python bench.py sarvam en hi te --shuffle-seed 42 --out runs/repeat.jsonl`.
 
