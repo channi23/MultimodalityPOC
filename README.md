@@ -3,7 +3,7 @@
 
 [Measured pilot and limitations](results/README.md) · [Overleaf insert](results/pilot.tex) · [Settings](settings.json)
 
-Undo is a local Streamlit app for transcribing speech and reading text in images. The reversible action replaces a note. The study compares a fixed gate, adaptive routing and cloud-only inference. **Only the English CPU pilot has been measured.** The VITA and Sarvam integrations still need live validation.
+Undo is a local Streamlit app for transcribing speech and reading text in images. The reversible action replaces a note. The study compares a fixed gate, adaptive routing and cloud-only inference. The English CPU pilot is complete. Sarvam speech passed one live smoke test. The full provider comparison is pending.
 
 ## Start from scratch
 
@@ -31,6 +31,10 @@ python metrics.py runs/local.jsonl
 ```
 
 Choose **Local baseline** in the app to upload an English WAV (16 kHz mono PCM16) or PNG. Override WHISPER_CLI and WHISPER_MODEL for other installations. The hardware probe downloads 10 MB from Cloudflare. Omit --probe for hardware only.
+
+## First Sarvam transcription
+
+Set SARVAM_API_KEY in the environment or in an untracked .env at the repository root. An exported key takes precedence. Run `python prepare.py en` if you have no clips yet, then `python first_call.py`. This sends one English clip to Saaras v3, the model specified in the paper.
 
 ## Collect the primary measurements
 

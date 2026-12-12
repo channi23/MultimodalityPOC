@@ -4,3 +4,4 @@ Pillow>=10.1
 pyarrow>=16
 soundfile>=0.12
 streamlit>=1.45,<2
+sarvamai==0.1.50

@@ -4,9 +4,23 @@ import subprocess
 import tempfile
 import time
 import zipfile
+from functools import lru_cache
 from pathlib import Path
 
 import requests
+from sarvamai import SarvamAI
+
+env_file = Path(__file__).with_name(".env")
+if env_file.exists() and not os.getenv("SARVAM_API_KEY"):
+    for line in env_file.read_text().splitlines():
+        if line.startswith("SARVAM_API_KEY="):
+            os.environ["SARVAM_API_KEY"] = line.partition("=")[2].strip()
+            break
+
+
+@lru_cache(maxsize=1)
+def speech_client():
+    return SarvamAI(api_subscription_key=os.environ["SARVAM_API_KEY"], timeout=60)
 
 
 def sarvam(kind, lang, blob):
@@ -24,17 +38,13 @@ def sarvam(kind, lang, blob):
         return r
 
     if kind == "speech":
-        r = call(
-            "POST",
-            "speech-to-text",
-            files={"file": ("clip.wav", blob, "audio/wav")},
-            data={
-                "model": "saaras:v3",
-                "language_code": lang + "-IN",
-                "mode": "transcribe",
-            },
+        result = speech_client().speech_to_text.transcribe(
+            file=("clip.wav", blob, "audio/wav"),
+            model="saaras:v3",
+            language_code=lang + "-IN",
+            mode="transcribe",
         )
-        return r.json()["transcript"], None
+        return result.transcript, None
     job = call(
         "POST",
         "doc-ai/v1/job/parse",

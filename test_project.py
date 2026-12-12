@@ -77,11 +77,16 @@ class Tests(unittest.TestCase):
     @patch.dict("os.environ", SARVAM_API_KEY="test")
     @patch("providers.requests.request")
     def test_sarvam(self, call):
-        call.return_value.json.return_value = {
-            "transcript": "hello",
-            "language_probability": 0.99,
-        }
-        self.assertEqual(sarvam("speech", "en", b"wav"), ("hello", None))
+        with patch("providers.speech_client") as client:
+            transcribe = client.return_value.speech_to_text.transcribe
+            transcribe.return_value.transcript = "hello"
+            self.assertEqual(sarvam("speech", "en", b"wav"), ("hello", None))
+            transcribe.assert_called_once_with(
+                file=("clip.wav", b"wav", "audio/wav"),
+                model="saaras:v3",
+                language_code="en-IN",
+                mode="transcribe",
+            )
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w") as z:
             z.writestr("output.md", "abc")
