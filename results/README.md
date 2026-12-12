@@ -24,6 +24,17 @@ The [LibriSpeech](https://www.openslr.org/12/) test-clean sample spans 40 speake
 
 [Per-request measurements](sarvam-speech.jsonl). All requests completed. The earlier smoke test is excluded. We verified 150 distinct SHA-256 hashes, reference lengths and the input order. English uses the same 50 files as the local pilot. Hindi and Telugu use validation clips from [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices), AI4Bharat, *IndicVoices: Towards building an Inclusive Multilingual Speech Dataset for Indian Languages* (2024), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Audio was converted to mono PCM16 WAV at 16 kHz. Recordings and transcripts are excluded from Git.
 
-The client sent one request at a time through sarvamai 0.1.50 in transcribe mode, specifying en-IN, hi-IN or te-IN. Timing includes SDK work, network and service time through transcript return, with first-call initialization included and a reused client thereafter. We used the same normalization as the pilot and measured character edits on Unicode code points including spaces. Pooled errors use total edits divided by total reference units. The timing values are computed over individual calls. English and Indic corpora differ in speech content and transcription conventions, so the gap cannot be attributed solely to language. User correction rates, adaptive routing, VITA, camera and cloud OCR remain unmeasured.
+The client sent one request at a time through sarvamai 0.1.50 in transcribe mode, specifying en-IN, hi-IN or te-IN. Timing includes SDK work, network and service time through transcript return, with first-call initialization included and a reused client thereafter. We used the same normalization as the pilot and measured character edits on Unicode code points including spaces. Pooled errors use total edits divided by total reference units. The timing values are computed over individual calls. English and Indic corpora differ in speech content and transcription conventions, so the gap cannot be attributed solely to language. User correction rates, adaptive routing, VITA and camera performance remain unmeasured.
 
 Recompute from logs without spending credits with `python metrics.py results/sarvam-speech.jsonl`. To repeat the live run with fresh API usage, prepare the data as documented and run `python bench.py sarvam en hi te --shuffle-seed 42 --out runs/repeat.jsonl`.
+
+## Sarvam Vision OCR · 12 December 2026
+
+| Path | Completed | Normalized exact match | Median ms | p95 ms |
+|---|---:|---:|---:|---:|
+| Tesseract CPU | 50/50 | 49/50 (98%) | 58.454 | 60.909 |
+| Sarvam Vision | 50/50 | 50/50 (100%) | 1283.677 | 1623.698 |
+
+[Per-image measurements](sarvam-vision.jsonl). One preliminary request using the first image was excluded. We verified all 50 unique PNG hashes against the Tesseract run. Each request submitted a single English page to Sarvam Document AI Parse using en-IN and Markdown output. The client checked status immediately, waited 500 ms between pending responses and fetched the Markdown ZIP. Wall time includes submission, network, queueing, polling and extraction. These are client-observed times, not isolated model inference times. The Tesseract run was conducted separately. Normalization follows the speech pilot. The one-label difference on a shared synthetic template is insufficient to establish superiority on unseen documents or camera scenes.
+
+Recompute with `python metrics.py results/baseline.jsonl results/sarvam-vision.jsonl`. A fresh live run uses API credits via `python bench.py sarvam images --out runs/vision.jsonl`.

@@ -63,3 +63,18 @@ percentile exceeded one second. Each language had only
 50 observations. Corpus and transcription differences limit
 cross-language interpretation. These results do not establish
 the effect of adaptive routing or confidence gating.
+
+\subsection{Cloud document recognition}
+We submitted the same 50 synthetic English order labels used
+in the Tesseract pilot to Sarvam Vision, one image per parse
+job. We verified the input files by SHA-256 and excluded one
+preliminary request. All 50 jobs completed. Sarvam matched
+50 of 50 normalized references, compared with 49 of 50 for
+Tesseract. Median and 95th-percentile latency were 1,284 and
+1,624 ms for Sarvam, compared with 58 and 61 ms locally.
+The cloud measurements include upload, queueing, status
+polling with a 500 ms wait between pending responses, and
+download and extraction of the Markdown output. The runs
+were conducted separately. A one-label difference on a single
+template does not establish an accuracy advantage on other
+documents or live camera frames.

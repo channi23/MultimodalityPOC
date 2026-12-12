@@ -3,7 +3,7 @@
 
 [Measured pilot and limitations](results/README.md) · [Overleaf insert](results/pilot.tex) · [Settings](settings.json)
 
-Undo is a local Streamlit app for transcribing speech and reading text in images. The reversible action replaces a note. The study compares a fixed gate, adaptive routing and cloud-only inference. The English CPU pilot is complete. [Sarvam speech results](results/README.md) cover 150 clips in three languages. VITA and cloud OCR remain unmeasured.
+Undo is a local Streamlit app for transcribing speech and reading text in images. The reversible action replaces a note. The study compares a fixed gate, adaptive routing and cloud-only inference. The English CPU pilot is complete. [Sarvam results](results/README.md) cover 150 speech clips in three languages and 50 English OCR images. VITA, live camera and participant measurements remain open.
 
 ## Start from scratch
 
